@@ -25,10 +25,12 @@ jobs:
       - name: Sélectionner Xcode (React Native exige Xcode >= 16.1)
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "16.2"
+          xcode-version: latest-stable
 
       - name: Vérifier la version d'Xcode réellement active
-        run: xcodebuild -version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
 
       - name: Installer Node.js
         uses: actions/setup-node@v4
